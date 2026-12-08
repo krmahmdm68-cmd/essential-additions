@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { Field, inputCls } from "@/components/FormField";
+import { getMyRole } from "@/lib/admin.functions";
+import { postAuthPath } from "@/lib/auth-destination";
 
 export function AuthForm({ mode }: { mode: "in" | "up" }) {
   const [email, setEmail] = useState("");
@@ -12,28 +14,47 @@ export function AuthForm({ mode }: { mode: "in" | "up" }) {
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
+  const finishAuth = async () => {
+    const { isAdmin } = await getMyRole();
+    await navigate({ to: postAuthPath(isAdmin) });
+    return isAdmin;
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < 6) { toast.error("كلمة السر لازم 6 حروف على الأقل"); return; }
     setBusy(true);
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+    try {
+      if (mode === "in") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) { toast.error("الإيميل أو كلمة السر غلط"); return; }
+        await finishAuth();
+      } else {
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
+        if (error) { toast.error(error.message); return; }
+        if (!data.session) { toast.success("بعتنالك إيميل تأكيد، افتحه عشان تفعّل حسابك"); return; }
+        const isAdmin = await finishAuth();
+        toast.success(isAdmin ? "تم إنشاء حساب الأدمن وفتح لوحة التحكم" : "تم إنشاء حسابك بنجاح");
+      }
+    } catch {
+      toast.error("حصلت مشكلة أثناء الدخول، جرّب تاني");
+    } finally {
       setBusy(false);
-      if (error) { toast.error("الإيميل أو كلمة السر غلط"); return; }
-      navigate({ to: "/account" });
-    } else {
-      const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
-      setBusy(false);
-      if (error) { toast.error(error.message); return; }
-      toast.success("بعتنالك إيميل تأكيد، افتحه عشان تفعّل حسابك");
     }
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (r.error) { toast.error("تعذر الدخول بجوجل"); return; }
-    if (r.redirected) return;
-    navigate({ to: "/account" });
+    setBusy(true);
+    try {
+      const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+      if (r.error) { toast.error("تعذر الدخول بجوجل"); return; }
+      if (r.redirected) return;
+      await finishAuth();
+    } catch {
+      toast.error("تعذر الدخول بجوجل");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
