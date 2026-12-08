@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## External source preservation
+
+- Use `.lovable/migrate-external-project/ledger.json` to track source capabilities and verification separately; incomplete source must not be replaced with invented data or silently dropped functionality.
+
+## Store application boundaries
+
+- Reuse imported TanStack routes and source catalog IDs; preserve target bootstrap and pinned framework versions to keep migration incremental.
+- Keep pricing and order persistence in server functions with database idempotency; browsers send product IDs and quantities, never trusted totals.
+- Host source media through asset pointers and keep only the resized favicon as a public binary to preserve identity without source-project dependencies.
+- Admin panel lives in src/routes/_authenticated/admin.tsx and reads/writes via the browser client; admin-only RLS (has_role) is the security boundary. Sales/segment rules live in src/lib/admin-stats.ts with tests.

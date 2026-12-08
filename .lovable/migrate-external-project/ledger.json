@@ -1,0 +1,154 @@
+{
+  "source": "code-archive",
+  "inspection": {
+    "files": 123,
+    "stack": "TanStack Start/Router, React 19, Tailwind v4, Cairo RTL, Cloud Auth/Postgres, Lovable AI Gateway",
+    "routes": [
+      "/",
+      "/products",
+      "/offers",
+      "/cart",
+      "/assistant",
+      "/branches",
+      "/complaints",
+      "/leave",
+      "/auth",
+      "/account",
+      "/admin"
+    ],
+    "catalog": {
+      "products": 136,
+      "categories": 22,
+      "source": "src/data/store.ts",
+      "database_backed": false
+    },
+    "schema": [
+      "orders",
+      "complaints",
+      "leave_requests",
+      "user_roles"
+    ],
+    "bundled_records": "136 source-defined catalog rows; no database or auth record exports",
+    "dependencies": "Compatible React/TanStack stack; retain target pinned TanStack versions, add Cloud and AI SDK dependencies only after inspection",
+    "environment_variable_names": [
+      "SUPABASE_URL",
+      "SUPABASE_PUBLISHABLE_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SUPABASE_PROJECT_ID",
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_PUBLISHABLE_KEY",
+      "VITE_SUPABASE_PROJECT_ID",
+      "LOVABLE_API_KEY"
+    ],
+    "warnings": [
+      "Checkout trusts client prices and total; no server recalculation or idempotency",
+      "Orders have no customer ownership, status or separate readable order number",
+      "Product images repeat category photos; no stock, gallery, descriptions or creation dates",
+      "Popular products are configured IDs, not sales statistics; newest sorting reverses array",
+      "Original high-resolution logo exists only as source-project-relative asset pointer; favicon bytes supplied",
+      "Schema present but existing database records and auth identities not exported",
+      "Owner role trigger requires verified identity and controlled role assignment during migration",
+      "No source code, scripts, lifecycle hooks or install commands executed during inspection"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Complete application source supplied",
+      "outcome": "Reuse source components and all 11 content routes; upgrade incrementally",
+      "status": "inspected",
+      "next_action": "Restore the complete source into the target while preserving its pinned runtime and bootstrap."
+    },
+    {
+      "capability": "schema",
+      "source": "Four tables and three migrations",
+      "outcome": "migrate",
+      "status": "inspected",
+      "next_action": "Recreate in Lovable Cloud with explicit grants, ownership, protected role checks and server-only order writes."
+    },
+    {
+      "capability": "records",
+      "source": "136 bundled catalog products; existing database records not supplied",
+      "outcome": "migrate; preserve source catalog IDs and values; no invented replacements",
+      "status": "pending",
+      "next_action": "Seed source catalog in Cloud; request filtered CSV/JSON exports of orders, complaints and leave_requests after preview."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Email/password and Google; user exports absent",
+      "outcome": "migrate; keep profiles and data through verified identity mapping, not old passwords or sessions",
+      "status": "pending",
+      "next_action": "Request original IDs, verified email addresses, profiles and memberships; implement first-login email verification/password setup and verify original record access."
+    },
+    {
+      "capability": "authorization",
+      "source": "user_roles, has_role, admin-only SELECT policies, owner trigger",
+      "outcome": "Preserve admin-only access and replace email-only elevation with controlled verified role assignment",
+      "status": "inspected",
+      "next_action": "Implement server-validated roles and customer ownership; test private record isolation."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Favicon PNG supplied; original logo pointer relative to source project; category photos use Unsplash",
+      "outcome": "Preserve original identity; rehost original media through asset flow",
+      "status": "pending",
+      "next_action": "Recover original logo bytes or use supplied identical favicon during preview; verify every imported image."
+    },
+    {
+      "capability": "external providers",
+      "source": "WhatsApp Business deep links, Google Maps embed, Google OAuth, Cairo fonts, Lovable AI Gateway gpt-6-astra",
+      "outcome": "Preserve compatible providers; move database and auth to target Cloud",
+      "status": "inspected",
+      "next_action": "Enable target integrations and verify assistant, map and WhatsApp; no Stripe/payment gateway call sites found."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Public forms and assistant server function; protected role/admin server functions; 11 content routes",
+      "outcome": "Preserve routes, assistant, complaints and employee leave requests",
+      "status": "inspected",
+      "next_action": "Restore all routes; move checkout validation to server and protect write paths."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Managed Google OAuth redirect to origin; email confirmation redirect to origin",
+      "outcome": "Migrate source auth callbacks to target Cloud",
+      "status": "inspected",
+      "next_action": "Verify email confirmation, Google sign-in and return navigation."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook handlers or callers found in route, server, integration or migration code",
+      "outcome": "No source webhook capability detected",
+      "status": "inspected",
+      "next_action": "Verify absence during final restored-app audit; new marketing integrations tracked separately."
+    },
+    {
+      "capability": "schedules",
+      "source": "No schedules or callers found; generated cron auth helper is unused",
+      "outcome": "No source schedule capability detected",
+      "status": "inspected",
+      "next_action": "Verify no production scheduler outside supplied archive before cutover."
+    },
+    {
+      "capability": "secrets",
+      "source": "Only configuration variable names inspected; excluded .env from application copying",
+      "outcome": "Do not copy source credentials; use generated target configuration and secure secret form if needed",
+      "status": "inspected",
+      "next_action": "Check connected services before live verification; never request obsolete source auth credentials."
+    },
+    {
+      "capability": "cutover",
+      "source": "No verified current live URL or external caller inventory",
+      "outcome": "No production changes made",
+      "status": "pending",
+      "next_action": "Confirm existing live deployment and external callers before publishing; do not modify old service during preview."
+    },
+    {
+      "capability": "verification",
+      "source": "Static inspection and favicon visual check only",
+      "outcome": "No migration or purchase-flow verification claimed",
+      "status": "pending",
+      "next_action": "Verify desktop/mobile routes; create/read/update/delete in Cloud; server price tampering, duplicate requests, admin isolation and imported-user access."
+    }
+  ]
+}
