@@ -39,3 +39,5 @@ use the editor.
 - Keep pricing and order persistence in server functions with database idempotency; browsers send product IDs and quantities, never trusted totals.
 - Host source media through asset pointers and keep only the resized favicon as a public binary to preserve identity without source-project dependencies.
 - Admin panel lives in src/routes/_authenticated/admin.tsx and reads/writes via the browser client; admin-only RLS (has_role) is the security boundary. Sales/segment rules live in src/lib/admin-stats.ts with tests.
+
+- Keep login and registration on distinct public routes sharing AuthForm; this makes registration directly linkable without duplicating authentication handlers.

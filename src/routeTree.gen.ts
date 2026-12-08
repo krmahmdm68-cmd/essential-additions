@@ -19,6 +19,7 @@ import { Route as ComplaintsRouteImport } from './routes/complaints'
 import { Route as LeaveRouteImport } from './routes/leave'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 
@@ -71,6 +72,11 @@ const ProductsRoute = ProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
   '/products': typeof ProductsRoute
+  '/register': typeof RegisterRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
 }
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
   '/products': typeof ProductsRoute
+  '/register': typeof RegisterRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
 }
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
   '/products': typeof ProductsRoute
+  '/register': typeof RegisterRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
 }
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/leave'
     | '/offers'
     | '/products'
+    | '/register'
     | '/account'
     | '/admin'
   fileRoutesByTo: FileRoutesByTo
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/leave'
     | '/offers'
     | '/products'
+    | '/register'
     | '/account'
     | '/admin'
   id:
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/leave'
     | '/offers'
     | '/products'
+    | '/register'
     | '/_authenticated/account'
     | '/_authenticated/admin'
   fileRoutesById: FileRoutesById
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   LeaveRoute: typeof LeaveRoute
   OffersRoute: typeof OffersRoute
   ProductsRoute: typeof ProductsRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -292,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaveRoute: LeaveRoute,
   OffersRoute: OffersRoute,
   ProductsRoute: ProductsRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
