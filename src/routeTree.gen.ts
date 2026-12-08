@@ -14,7 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BranchesRouteImport } from './routes/branches'
+import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComplaintsRouteImport } from './routes/complaints'
 import { Route as LeaveRouteImport } from './routes/leave'
 import { Route as OffersRouteImport } from './routes/offers'
@@ -22,6 +24,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +50,19 @@ const BranchesRoute = BranchesRouteImport.update({
   path: '/branches',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BudgetRoute = BudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComplaintsRoute = ComplaintsRouteImport.update({
@@ -87,13 +100,20 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ProductProductIdRoute = ProductProductIdRouteImport.update({
+  id: '/product/$productId',
+  path: '/product/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/branches': typeof BranchesRoute
+  '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
+  '/compare': typeof CompareRoute
   '/complaints': typeof ComplaintsRoute
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
@@ -101,13 +121,16 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/branches': typeof BranchesRoute
+  '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
+  '/compare': typeof CompareRoute
   '/complaints': typeof ComplaintsRoute
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
@@ -115,6 +138,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,7 +147,9 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/branches': typeof BranchesRoute
+  '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
+  '/compare': typeof CompareRoute
   '/complaints': typeof ComplaintsRoute
   '/leave': typeof LeaveRoute
   '/offers': typeof OffersRoute
@@ -131,6 +157,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/product/$productId': typeof ProductProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -139,7 +166,9 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/branches'
+    | '/budget'
     | '/cart'
+    | '/compare'
     | '/complaints'
     | '/leave'
     | '/offers'
@@ -147,13 +176,16 @@ export interface FileRouteTypes {
     | '/register'
     | '/account'
     | '/admin'
+    | '/product/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/assistant'
     | '/auth'
     | '/branches'
+    | '/budget'
     | '/cart'
+    | '/compare'
     | '/complaints'
     | '/leave'
     | '/offers'
@@ -161,6 +193,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/account'
     | '/admin'
+    | '/product/$productId'
   id:
     | '__root__'
     | '/'
@@ -168,7 +201,9 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/branches'
+    | '/budget'
     | '/cart'
+    | '/compare'
     | '/complaints'
     | '/leave'
     | '/offers'
@@ -176,6 +211,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/product/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,12 +220,15 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
   BranchesRoute: typeof BranchesRoute
+  BudgetRoute: typeof BudgetRoute
   CartRoute: typeof CartRoute
+  CompareRoute: typeof CompareRoute
   ComplaintsRoute: typeof ComplaintsRoute
   LeaveRoute: typeof LeaveRoute
   OffersRoute: typeof OffersRoute
   ProductsRoute: typeof ProductsRoute
   RegisterRoute: typeof RegisterRoute
+  ProductProductIdRoute: typeof ProductProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -229,11 +268,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BranchesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/budget': {
+      id: '/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cart': {
       id: '/cart'
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/complaints': {
@@ -285,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/product/$productId': {
+      id: '/product/$productId'
+      path: '/product/$productId'
+      fullPath: '/product/$productId'
+      preLoaderRoute: typeof ProductProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -307,12 +367,15 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
   BranchesRoute: BranchesRoute,
+  BudgetRoute: BudgetRoute,
   CartRoute: CartRoute,
+  CompareRoute: CompareRoute,
   ComplaintsRoute: ComplaintsRoute,
   LeaveRoute: LeaveRoute,
   OffersRoute: OffersRoute,
   ProductsRoute: ProductsRoute,
   RegisterRoute: RegisterRoute,
+  ProductProductIdRoute: ProductProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

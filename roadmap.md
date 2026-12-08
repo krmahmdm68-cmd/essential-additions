@@ -13,4 +13,5 @@
 - [ ] Verify old deployment and external callers before production cutover — current live URL not supplied.
 - [ ] Save customer name, phone and preferences in private account profiles — confirmed by user.
 - [x] Admin panel phase 1: sidebar, dashboard KPIs/charts, orders (status, driver, print, CSV), products & stock movements, CRM segments, finance, complaints, leaves.
-- [ ] Master brief next phases: product cost/expenses for net profit, suppliers & expiry, staff permissions, smart assistant upgrades (budget basket, weekly list, price alerts), rewards, reviews, compare.
+- [ ] Master brief next phases: product cost/expenses for net profit, suppliers & expiry, staff permissions, smart assistant upgrades (weekly list, price alerts), rewards, reviews.
+- [ ] Professional shopping experience: budget basket, product details, and three-product comparison with live catalog prices and mobile verification.
