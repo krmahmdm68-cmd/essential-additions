@@ -61,14 +61,14 @@ const nav: { id: Section; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "complaints", label: "الشكاوى", icon: MessageSquareWarning }, { id: "leaves", label: "إجازات الموظفين", icon: CalendarDays },
 ];
 
-function Shell() {
+function Shell({ access }: { access: Access }) {
   const { s } = Route.useSearch();
   const navigate = Route.useNavigate();
   const section: Section = (sections as readonly string[]).includes(s ?? "") ? (s as Section) : "dashboard";
   const [collapsed, setCollapsed] = useState(false);
   const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.classList.contains("dark"));
   const [q, setQ] = useState("");
-  const data = useAdminData();
+  const data = useAdminData(access);
   const lowStock = data.products.filter((p) => p.stock !== null && p.stock <= 5);
   const newOrders = data.orders.filter((o) => o.status === "new").length;
   const go = (id: Section) => navigate({ search: { s: id } });
@@ -96,7 +96,7 @@ function Shell() {
           <select className="rounded-md border bg-background p-2 text-sm md:hidden" value={section} onChange={(e) => go(e.target.value as Section)}>{nav.map((n) => <option key={n.id} value={n.id}>{n.label}</option>)}</select>
           <div className="relative max-w-md flex-1"><Search className="absolute right-3 top-2.5 size-4 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث برقم الطلب أو اسم العميل أو المنتج..." className="pr-9" /></div>
           <div className="ms-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="relative" onClick={() => go("orders")} aria-label="الإشعارات"><Bell className="size-5" />{newOrders + lowStock.length > 0 && <span className="absolute -top-0.5 -left-0.5 grid size-5 place-items-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">{newOrders + lowStock.length}</span>}</Button>
+            <OrderNotifications orders={data.orders} lowStock={lowStock.length} onOpenOrders={() => go("orders")} />
             <Button variant="ghost" size="icon" onClick={toggleDark} aria-label="الوضع الليلي">{dark ? <Sun className="size-5" /> : <Moon className="size-5" />}</Button>
           </div>
         </header>
