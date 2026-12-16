@@ -386,6 +386,37 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_members: {
+        Row: {
+          active: boolean
+          can_orders: boolean
+          can_support: boolean
+          created_at: string
+          display_name: string
+          email: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          can_orders?: boolean
+          can_support?: boolean
+          created_at?: string
+          display_name?: string
+          email: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          can_orders?: boolean
+          can_support?: boolean
+          created_at?: string
+          display_name?: string
+          email?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       stock_movements: {
         Row: {
           change: number
@@ -422,6 +453,67 @@ export type Database = {
           },
         ]
       }
+      support_conversations: {
+        Row: {
+          created_at: string
+          customer_id: string
+          customer_name: string
+          id: string
+          last_message_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_id: string
+          customer_name?: string
+          id?: string
+          last_message_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          customer_name?: string
+          id?: string
+          last_message_at?: string
+        }
+        Relationships: []
+      }
+      support_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+          sender_kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_id: string
+          sender_kind: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+          sender_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "support_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -451,6 +543,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      has_staff_permission: {
+        Args: { _permission: string; _user_id: string }
         Returns: boolean
       }
       place_order: {

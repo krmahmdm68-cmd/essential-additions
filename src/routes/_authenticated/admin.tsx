@@ -5,9 +5,13 @@ import { useMemo, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, Bell, Boxes, ChevronRight, ClipboardList, Download, LayoutDashboard, LogOut, MessageSquareWarning, Moon, Pencil, Plus, Printer, Search, Sun, Trash2, TrendingUp, Users, CalendarDays, Wallet } from "lucide-react";
+import { AlertTriangle, Boxes, ChevronRight, ClipboardList, Download, LayoutDashboard, LogOut, MessageCircle, MessageSquareWarning, Moon, Pencil, Plus, Printer, Search, ShieldCheck, Sun, Trash2, TrendingUp, Users, CalendarDays, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { getMyRole } from "@/lib/admin.functions";
+import { getMyAccess } from "@/lib/admin.functions";
+import { StaffManager } from "@/components/admin/StaffManager";
+import { SupportInbox } from "@/components/admin/SupportInbox";
+import { OrderAnalytics } from "@/components/admin/OrderAnalytics";
+import { OrderNotifications } from "@/components/admin/OrderNotifications";
 import { ORDER_STATUSES, salesSummary, segmentCustomers, statusLabel, type OrderRow } from "@/lib/admin-stats";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-const sections = ["dashboard", "orders", "products", "customers", "finance", "complaints", "leaves"] as const;
+const sections = ["dashboard", "orders", "support", "analytics", "staff", "products", "customers", "finance", "complaints", "leaves"] as const;
 type Section = (typeof sections)[number];
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -32,26 +36,29 @@ const COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--cha
 type Product = { id: string; name: string; category_id: string | null; price: number; old_price: number | null; unit: string; image: string; description: string; stock: number | null; active: boolean };
 type Order = OrderRow & { order_number: string; area: string; address: string; fulfillment: string; subtotal: number; delivery_fee: number; notes: string | null; driver: string | null };
 
-function useAdminData() {
-  const orders = useQuery({ queryKey: ["admin", "orders"], queryFn: async () => { const { data, error } = await supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(1000); if (error) throw error; return data as unknown as Order[]; } });
-  const products = useQuery({ queryKey: ["admin", "products"], queryFn: async () => { const { data, error } = await supabase.from("products").select("*").order("source_position"); if (error) throw error; return data as Product[]; } });
-  const categories = useQuery({ queryKey: ["admin", "categories"], queryFn: async () => (await supabase.from("categories").select("id,name").order("position")).data ?? [] });
-  return { orders: orders.data ?? [], products: products.data ?? [], categories: categories.data ?? [], loading: orders.isPending || products.isPending };
+type Access = { isAdmin: boolean; canOrders: boolean; canSupport: boolean; isStaff: boolean; displayName: string };
+
+function useAdminData(access: Access) {
+  const orders = useQuery({ queryKey: ["admin", "orders"], enabled: access.isAdmin || access.canOrders, queryFn: async () => { const { data, error } = await supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(1000); if (error) throw error; return data as unknown as Order[]; } });
+  const products = useQuery({ queryKey: ["admin", "products"], enabled: access.isAdmin, queryFn: async () => { const { data, error } = await supabase.from("products").select("*").order("source_position"); if (error) throw error; return data as Product[]; } });
+  const categories = useQuery({ queryKey: ["admin", "categories"], enabled: access.isAdmin, queryFn: async () => (await supabase.from("categories").select("id,name").order("position")).data ?? [] });
+  return { orders: orders.data ?? [], products: products.data ?? [], categories: categories.data ?? [], loading: ((access.isAdmin || access.canOrders) && orders.isPending) || (access.isAdmin && products.isPending) };
 }
 
 function Page() {
-  const role = useServerFn(getMyRole);
-  const r = useQuery({ queryKey: ["my-role"], queryFn: () => role() });
-  if (r.isPending) return <p className="py-20 text-center">جاري التحميل...</p>;
-  if (!r.data?.isAdmin) return <div className="py-20 text-center"><p className="text-xl font-black">الصفحة دي للأدمن بس</p><Link to="/" className="mt-4 inline-block text-primary underline">الرجوع للمتجر</Link></div>;
-  return <Shell />;
+  const getAccess = useServerFn(getMyAccess);
+  const access = useQuery({ queryKey: ["my-access"], queryFn: () => getAccess() });
+  if (access.isPending) return <p className="py-20 text-center">جاري التحميل...</p>;
+  if (!access.data || (!access.data.isAdmin && !access.data.canOrders && !access.data.canSupport)) return <div className="px-4 py-20 text-center"><p className="text-xl font-black">الصفحة دي للأدمن وفريق العمل المخول بس</p><Link to="/" className="mt-4 inline-block text-primary underline">الرجوع للمتجر</Link></div>;
+  return <Shell access={access.data} />;
 }
 
 const nav: { id: Section; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "dashboard", label: "الرئيسية", icon: LayoutDashboard }, { id: "orders", label: "الطلبات", icon: ClipboardList },
-  { id: "products", label: "المنتجات والمخزون", icon: Boxes }, { id: "customers", label: "العملاء", icon: Users },
-  { id: "finance", label: "المالية والتقارير", icon: Wallet }, { id: "complaints", label: "الشكاوى", icon: MessageSquareWarning },
-  { id: "leaves", label: "إجازات الموظفين", icon: CalendarDays },
+  { id: "support", label: "شات العملاء", icon: MessageCircle }, { id: "analytics", label: "تحليل الطلبات", icon: TrendingUp },
+  { id: "staff", label: "الموظفين والصلاحيات", icon: ShieldCheck }, { id: "products", label: "المنتجات والمخزون", icon: Boxes },
+  { id: "customers", label: "العملاء", icon: Users }, { id: "finance", label: "المالية والتقارير", icon: Wallet },
+  { id: "complaints", label: "الشكاوى", icon: MessageSquareWarning }, { id: "leaves", label: "إجازات الموظفين", icon: CalendarDays },
 ];
 
 function Shell() {

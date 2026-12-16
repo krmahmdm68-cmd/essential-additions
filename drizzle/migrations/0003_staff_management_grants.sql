@@ -1,0 +1,1 @@
+GRANT INSERT, UPDATE, DELETE ON public.staff_members TO authenticated;

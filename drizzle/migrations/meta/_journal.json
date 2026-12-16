@@ -15,6 +15,20 @@
       "when": 1796769159607,
       "tag": "0001_set_owner_admin_email",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797456739893,
+      "tag": "0002_staff_permissions_and_support_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797456781747,
+      "tag": "0003_staff_management_grants",
+      "breakpoints": true
     }
   ]
 }

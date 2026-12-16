@@ -15,3 +15,9 @@
 - [x] Admin panel phase 1: sidebar, dashboard KPIs/charts, orders (status, driver, print, CSV), products & stock movements, CRM segments, finance, complaints, leaves.
 - [ ] Master brief next phases: product cost/expenses for net profit, suppliers & expiry, staff permissions, smart assistant upgrades (weekly list, price alerts), rewards, reviews.
 - [ ] Professional shopping experience: budget basket, product details, and three-product comparison with live catalog prices and mobile verification.
+- [ ] Responsive pass across storefront, account, assistant, cart, comparison, budget basket and admin on mobile, tablet and desktop.
+- [ ] Staff access management: owner admin assigns registered users granular permissions for orders, customer replies and analytics.
+- [ ] Private customer support chat with staff replies, realtime updates and unread states.
+- [ ] Order notifications for authorized staff, including a bell, live new-order alerts and a direct path to the order.
+- [ ] Owner-admin-only order analytics: best-selling products, strongest sales days, hourly patterns and category performance.
+- [ ] Smart assistant upgrades: budget basket handoff, weekly essentials, cheaper alternatives and useful quick actions.
